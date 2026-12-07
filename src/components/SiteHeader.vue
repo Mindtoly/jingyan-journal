@@ -13,7 +13,7 @@ const emit = defineEmits(['search', 'select-section'])
 <template>
   <header class="site-header">
     <div class="page-width masthead d-flex justify-content-between">
-      <h1>经济研学动态</h1>
+      <h1>经济与政治研学动态</h1>
       <form class="search input-group" role="search" @submit.prevent="emit('search')">
         <label for="query" class="visually-hidden">检索文章</label>
         <BFormInput

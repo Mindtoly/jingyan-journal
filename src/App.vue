@@ -12,7 +12,7 @@ const sections = [
   { id: 'archive', title: '文章列表' },
   { id: 'style', title: '投稿须知' },
   { id: 'notices', title: '通知公告' },
-  { id: 'about', title: '关于我们', text: '《经济研学动态》用于交流经济学学习与研究成果。' },
+  { id: 'about', title: '关于我们', text: '《经济与政治研学动态》是在线出版平台，用于交流经济与政治领域的学习与研究成果。' },
 ]
 
 const articlesUrl = new URL('articles/', new URL(import.meta.env.BASE_URL, document.baseURI))

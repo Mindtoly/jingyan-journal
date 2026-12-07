@@ -6,7 +6,7 @@ const templateUrl = import.meta.env.BASE_URL + 'downloads/jingyan-latex-template
   <div class="submission-guide">
     <section>
       <h3>投稿范围</h3>
-      <p>《经济研学动态》用于交流经济学学习与研究成果，欢迎围绕经济学问题撰写的研究文章和文献评述。</p>
+      <p>《经济与政治研学动态》欢迎围绕经济学问题撰写的研究文章和文献评述。</p>
     </section>
 
     <section>
@@ -130,7 +130,7 @@ const templateUrl = import.meta.env.BASE_URL + 'downloads/jingyan-latex-template
     <section class="submission-downloads">
       <h3>附件下载</h3>
       <ul>
-        <li><a :href="templateUrl" download>《经济研学动态》单篇文章 LaTeX 模板（ZIP）</a></li>
+        <li><a :href="templateUrl" download>《经济与政治研学动态》单篇文章 LaTeX 模板（ZIP）</a></li>
       </ul>
     </section>
   </div>

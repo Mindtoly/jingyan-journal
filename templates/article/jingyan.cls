@@ -31,7 +31,7 @@
 \RequirePackage{amsmath,amssymb,graphicx,booktabs,longtable,enumitem,fancyhdr}
 \RequirePackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
 \urlstyle{same}
-\newcommand{\BulletinTitle}{经济研学动态}
+\newcommand{\BulletinTitle}{经济与政治研学动态}
 \renewcommand{\normalsize}{%
   \@setfontsize\normalsize{12bp}{24.4bp}%
   \abovedisplayskip=10bp plus 2bp minus 2bp

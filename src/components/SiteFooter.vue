@@ -14,8 +14,8 @@ const groups = [
   <footer class="site-footer">
     <div class="page-width footer-layout">
       <div class="footer-identity">
-        <p class="footer-name">经济研学动态</p>
-        <p class="footer-description">经济学学习与研究成果的在线出版平台</p>
+        <p class="footer-name">经济与政治研学动态</p>
+        <p class="footer-description">交流经济与政治领域的学习与研究成果</p>
       </div>
       <nav class="footer-nav" aria-label="页脚导航">
         <div v-for="group in groups" :key="group.title" class="footer-group">
@@ -29,7 +29,7 @@ const groups = [
       </nav>
     </div>
     <div class="page-width footer-meta d-flex flex-column flex-sm-row justify-content-between gap-2">
-      <p class="m-0">© 2026 经济研学动态</p>
+      <p class="m-0">© 2026 经济与政治研学动态</p>
       <p class="m-0">本站刊载的文章仅代表作者个人观点。</p>
     </div>
   </footer>
