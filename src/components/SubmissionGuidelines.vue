@@ -13,13 +13,18 @@ const templateUrl = import.meta.env.BASE_URL + 'downloads/jingyan-latex-template
       <h3>投稿方式</h3>
       <p>
         <strong>发送投稿邮件即表示接受投稿时公布的<a href="#publication-terms">著作权与刊发许可条款</a>。</strong>
-        请在投稿前阅读全文，特别留意许可期限、无偿许可和公开 GitHub 托管的约定。对条款有疑问，可以先联系编辑部。
+        请在投稿前阅读全文，特别留意许可期限、稿酬、许可使用费和公开 GitHub 托管的约定。对条款有疑问，可以先联系编辑部。
       </p>
       <p>
         请将稿件发至编辑部邮箱 <a href="mailto:onlys4@outlook.com">onlys4@outlook.com</a>。
         邮件主题可写为「投稿｜文章标题｜作者署名」。请在邮件中注明联系方式。
         稿件曾公开发表的，请随稿说明原出处和发表日期。
       </p>
+    </section>
+
+    <section id="author-fees">
+      <h3>稿费说明</h3>
+      <p>自 2026 年 12 月 11 日起，本刊正式刊发的 letter、article 和 review 三类稿件，稿酬为每篇人民币 45 元。稿酬于稿件正式刊发的次月 15 日发放。2026 年 12 月 11 日前已刊发的稿件不补发稿酬。</p>
     </section>
 
     <section id="publication-terms">
@@ -38,7 +43,8 @@ const templateUrl = import.meta.env.BASE_URL + 'downloads/jingyan-latex-template
         <strong>许可范围、期限与报酬。</strong>权利人授予本刊运营者全球范围内的非专有许可，
         允许其复制、存档并通过本刊网站向公众提供经确认的最终 PDF 供阅读和下载，同时展示文章标题、公开署名和摘要。
         许可至作品著作财产权保护期届满，双方另有书面约定或依法提前终止的，从其约定或规定。
-        除双方另有书面约定外，本刊不支付稿酬或许可使用费。
+        稿酬按本页<a href="#author-fees">「稿费说明」</a>执行。
+        除双方另有书面约定外，本刊不另行支付许可使用费。
         如以 CC 等公众许可刊发，须由权利人另行确认许可及其适用范围。
       </p>
       <p>
@@ -50,7 +56,7 @@ const templateUrl = import.meta.env.BASE_URL + 'downloads/jingyan-latex-template
       <p>
         <strong>更正、撤稿和权利异议。</strong>作者或权利人可通过编辑部邮箱提出更正、撤稿请求或权利异议。
         本刊核实后答复，并根据情况更正、暂停公开或撤稿。违反本条款的一方依法承担相应责任。
-        本条款适用于公布后提交的稿件。双方另有书面约定的，以该约定为准。
+        刊发许可条款适用于公布后提交的稿件。双方另有书面约定的，以该约定为准。
       </p>
     </section>
 
