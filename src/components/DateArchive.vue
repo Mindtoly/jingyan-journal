@@ -49,7 +49,7 @@ function select(date) {
     <div v-show="open" class="archive-backdrop" aria-hidden="true" @click="closeArchive"></div>
     <aside id="archive-panel" class="archive-box" :class="{ 'is-open': open }" aria-label="年月归档">
       <button ref="dismiss" type="button" class="archive-close" @click="closeArchive">收起</button>
-      <details v-for="(year, index) in years" :key="year" class="year" :open="index === 0 ? '' : undefined">
+      <details v-for="(year, index) in years" :key="year" class="year" :open="index === 0 || selectedMonth.startsWith(year)">
         <summary>{{ year }} 年</summary>
         <div class="month-grid">
           <button

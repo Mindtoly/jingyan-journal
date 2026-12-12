@@ -84,6 +84,11 @@ body { border-top: 5px solid var(--wine); }
 .clear-search { font-size: .86rem; padding: .28rem .58rem; color: var(--wine); border: 1px solid #b89999; background: transparent; }
 .clear-search:hover { background: var(--soft-wine); }
 .article { padding: .72rem 0 .68rem; border-bottom: 1px solid var(--line); }
+.article--highlighted {
+  background: var(--soft-wine);
+  box-shadow: inset 3px 0 var(--wine);
+  padding-inline: .65rem;
+}
 .article-fields {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 20%) 6.25rem;
@@ -96,9 +101,30 @@ body { border-top: 5px solid var(--wine); }
 .article-author, .article-date { color: var(--muted); margin: 0; font-size: .8125rem; }
 .article-author { overflow-wrap: anywhere; }
 .article-date { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.article details { margin-top: .33rem; }
+.article-actions { position: relative; margin-top: .5rem; min-height: 1.5rem; }
+.article-share {
+  position: absolute;
+  right: 0;
+  top: -.4rem;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--wine);
+  font-size: .8125rem;
+}
+.article-share button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+}
+.article-share button:is(:hover, :focus-visible) { color: white; background: var(--wine); }
 .article summary { color: var(--wine); cursor: pointer; width: fit-content; font-size: .875rem; }
-.abstract { max-width: 44rem; font-size: .9375rem; line-height: 1.65; margin: .38rem 0 0; }
+.abstract { max-width: 44rem; font-size: .9375rem; line-height: 1.65; margin: .75rem 0 0; }
 .note { margin: 1.35rem 0 0; color: var(--muted); line-height: 1.8; }
 .retry { margin-left: .4rem; padding: 0 .25rem; border: 0; color: var(--wine); background: transparent; text-decoration: underline; }
 .site-footer {

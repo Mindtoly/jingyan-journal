@@ -19,6 +19,8 @@ const articlesUrl = new URL('articles/', new URL(import.meta.env.BASE_URL, docum
 const today = publicationDate()
 const articles = shallowRef([])
 const catalogStatus = ref('loading')
+const sharedId = ref(new URL(window.location.href).searchParams.get('article'))
+const sharedArticle = computed(() => articles.value.find(article => article.id === sharedId.value))
 const section = ref('archive')
 const selection = ref('')
 const query = ref('')
@@ -49,11 +51,25 @@ async function loadCatalog() {
     const response = await fetch(new URL('catalog.json', articlesUrl))
     if (!response.ok) throw new Error('Article catalog unavailable')
     articles.value = prepareCatalog(await response.json(), today, articlesUrl)
-    selection.value = articles.value[0]?.date.slice(0, 7) ?? ''
+    // 只从已发表目录定位，月份以文章当前的发表日期为准。
+    selection.value = (sharedArticle.value ?? articles.value[0])?.date.slice(0, 7) ?? ''
     catalogStatus.value = 'ready'
   } catch {
     catalogStatus.value = 'error'
+    return
   }
+  if (sharedArticle.value) {
+    await nextTick()
+    document.querySelector('.article--highlighted')?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }
+}
+
+function clearSharedArticle() {
+  if (sharedId.value === null) return
+  sharedId.value = null
+  const url = new URL(window.location.href)
+  url.searchParams.delete('article')
+  window.history.replaceState(window.history.state, '', url)
 }
 
 function clearSearch() {
@@ -62,6 +78,7 @@ function clearSearch() {
 }
 
 function showSection(id) {
+  clearSharedArticle()
   section.value = id
   clearSearch()
 }
@@ -74,11 +91,13 @@ async function showSectionFromFooter(id) {
 }
 
 function selectMonth(date) {
+  clearSharedArticle()
   selection.value = date
   clearSearch()
 }
 
 function submitSearch() {
+  clearSharedArticle()
   section.value = 'archive'
   searchTerm.value = query.value.trim()
 }
@@ -128,7 +147,15 @@ onMounted(loadCatalog)
         <p v-else-if="catalogStatus === 'error'" class="note" role="status">
           文章加载失败。<button class="retry" type="button" @click="loadCatalog">重试</button>
         </p>
-        <ArticleList v-else :key="searchTerm ? 'search:' + searchTerm : selection" :articles="results" :empty-message="emptyMessage" />
+        <template v-else>
+          <p v-if="sharedId !== null && !sharedArticle" class="note" role="status">未找到分享的文章，请确认链接是否正确。</p>
+          <ArticleList
+            :key="searchTerm ? 'search:' + searchTerm : selection"
+            :articles="results"
+            :highlighted-id="sharedArticle?.id"
+            :empty-message="emptyMessage"
+          />
+        </template>
       </template>
       <SubmissionGuidelines v-else-if="section === 'style'" />
       <NoticeList v-else-if="section === 'notices'" />
